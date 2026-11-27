@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09090b" />
+
+  <!-- SEO & Social Preview (Mục XXVI) -->
+  <title>Gia Minh — Personal Digital Sanctuary</title>
+  <meta name="description" content="A personal digital space of creativity, software development, automation and music." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Gia Minh — Personal Digital Sanctuary" />
+  <meta property="og:description" content="A personal digital space of creativity, software development, automation and music." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Gia Minh — Personal Digital Sanctuary" />
+  <meta name="twitter:description" content="A personal digital space of creativity, software development, automation and music." />
+
+  <!-- Favicon SVG Inline -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309090b'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f4f4f5' font-family='monospace' font-weight='bold' font-size='34'%3EZ%3C/text%3E%3C/svg%3E" />
+
+  <!-- Custom Typography tối ưu hiển thị tiếng Việt (Mục XVIII.4) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Bar (Mục XXIII.3) -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Custom Cursor trên Desktop (Mục XXIII.5) -->
+  <div id="custom-cursor" aria-hidden="true">
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+  </div>
+
+  <!-- Ambient Background System (Mục XVIII.1) -->
+  <div class="ambient-stage" aria-hidden="true">
+    <div id="bg-layer-a" class="bg-layer active"></div>
+    <div id="bg-layer-b" class="bg-layer"></div>
+    <div class="bg-vignette"></div>
+    <div id="ambient-light" class="ambient-light"></div>
+    <canvas id="particle-canvas"></canvas>
+  </div>
+
+  <!-- Premium Loading Screen (Mục XXI) -->
+  <div id="loading-screen" role="status" aria-live="polite">
+    <div class="loader-content">
+      <div class="loader-glyphs" aria-hidden="true">✦ ⟡ ⌬</div>
+      <div class="loader-logo">ZAMINHH</div>
+      <div class="loader-bar-track">
+        <div id="loader-bar-fill" class="loader-bar-fill"></div>
+      </div>
+      <div id="loader-status" class="loader-status mono">INITIALIZING ASSETS... 0%</div>
+    </div>
+  </div>
+
+  <!-- Welcome Gate Screen (Mục XXVIII) -->
+  <section id="welcome-screen" class="welcome-screen hidden" aria-label="Welcome Gate">
+    <div class="welcome-card premium-card">
+      <span class="welcome-badge mono">✦ DIGITAL IDENTITY // VER 2.6</span>
+      <h1 class="welcome-title">ZAMINHH</h1>
+      <p class="welcome-sub">Personal Digital Sanctuary — Software, Automation &amp; Sound</p>
+      <button id="enter-sanctuary-btn" class="btn-primary magnetic-btn" type="button">
+        <span>Open Sanctuary</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- Floating Navigation (Mục XXII) -->
+  <header id="floating-nav" class="floating-nav hidden" aria-label="Primary Navigation">
+    <nav class="nav-desktop">
+      <a href="#home" class="nav-link active" data-section="home">Home</a>
+      <a href="#about" class="nav-link" data-section="about">About</a>
+      <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+      <a href="#connections" class="nav-link" data-section="connections">Connections</a>
+    </nav>
+
+    <button id="mobile-menu-toggle" class="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav-panel" aria-label="Toggle Navigation Menu">
+      <span class="mono">MENU</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="4" y1="8" x2="20" y2="8"/><line x1="4" y1="16" x2="20" y2="16"/>
+      </svg>
+    </button>
+
+    <div id="mobile-nav-panel" class="mobile-nav-panel" hidden>
+      <a href="#home" class="mobile-nav-link" data-section="home">01 // Home</a>
+      <a href="#about" class="mobile-nav-link" data-section="about">02 // About</a>
+      <a href="#skills" class="mobile-nav-link" data-section="skills">03 // Skills</a>
+      <a href="#connections" class="mobile-nav-link" data-section="connections">04 // Connections</a>
+    </div>
+  </header>
+
+  <!-- Main Sanctuary Content -->
+  <main id="sanctuary-main" class="sanctuary-main hidden">
+    <!-- SECTION 1: HOME / PROFILE HERO -->
+    <section id="home" class="section-block" aria-labelledby="profile-name">
+      <article class="profile-card premium-card">
+        <div class="cover-wrapper">
+          <img id="profile-cover" src="" alt="Cover artwork for Gia Minh" class="cover-img" />
+          <div class="cover-gradient"></div>
+          <div class="live-clock-pill mono" title="Local Time">
+            <span class="pulse-dot"></span>
+            <span id="local-time">--:--:--</span>
+            <span class="tz-tag">ICT</span>
+          </div>
+        </div>
+
+        <div class="profile-body">
+          <div class="avatar-row">
+            <button id="avatar-trigger" class="avatar-btn" type="button" aria-label="View full size avatar">
+              <img id="profile-avatar" src="" alt="Gia Minh Avatar" class="avatar-img" />
+              <span id="avatar-decoration" class="avatar-deco" aria-hidden="true">✦</span>
+            </button>
+
+            <div class="profile-actions">
+              <button id="copy-link-btn" class="btn-ghost magnetic-btn" type="button" aria-label="Copy profile URL">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                </svg>
+                <span>Copy URL</span>
+              </button>
+              <button id="share-profile-btn" class="btn-ghost magnetic-btn" type="button" aria-label="Share profile">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                </svg>
+                <span>Share</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="identity-header">
+            <p id="dynamic-greeting" class="greeting-text mono">Good evening</p>
+            <div class="name-line">
+              <h1 id="profile-name" class="display-name">Gia Minh</h1>
+              <!-- TikTok-style Verified Badge (Mục XXVIII) -->
+              <span id="verified-badge" class="verified-badge" title="Verified Identity" aria-label="Verified">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="10" fill="#20D5EC"/>
+                  <path d="M8.5 12.3L10.8 14.6L15.8 9.6" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </div>
+
+            <button id="copy-username-btn" class="username-pill mono" type="button" title="Click to copy username">
+              <span id="profile-username">@zaminhh</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+            </button>
+          </div>
+
+          <p id="profile-bio" class="profile-bio"></p>
+
+          <!-- Discord Presence Card with Fallback -->
+          <div id="discord-presence" class="presence-box">
+            <div class="presence-indicator">
+              <span id="discord-dot" class="status-dot online"></span>
+              <span class="mono presence-label">DISCORD // <strong id="discord-handle">zaminhh</strong></span>
+            </div>
+            <span id="discord-activity" class="presence-activity">Crafting Digital Experiences</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECTION 2: ABOUT & DEVELOPER DOSSIER -->
+    <section id="about" class="section-block" aria-labelledby="about-heading">
+      <div class="section-header">
+        <span class="section-index mono">01 // DOSSIER</span>
+        <h2 id="about-heading" class="section-title">Developer Dossier</h2>
+      </div>
+
+      <div id="dossier-grid" class="dossier-grid"></div>
+    </section>
+
+    <!-- SECTION 3: INTERACTIVE SKILLS (Mục XIX.4) -->
+    <section id="skills" class="section-block" aria-labelledby="skills-heading">
+      <div class="section-header">
+        <span class="section-index mono">02 // CAPABILITIES</span>
+        <h2 id="skills-heading" class="section-title">Technical Stack</h2>
+        <p class="section-hint">Nhấn vào từng thẻ kỹ năng để xem chi tiết phạm vi triển khai.</p>
+      </div>
+
+      <div id="skills-grid" class="skills-grid"></div>
+    </section>
+
+    <!-- SECTION 4: CONNECTIONS -->
+    <section id="connections" class="section-block" aria-labelledby="connections-heading">
+      <div class="section-header">
+        <span class="section-index mono">03 // NETWORK</span>
+        <h2 id="connections-heading" class="section-title">Connections</h2>
+      </div>
+
+      <div id="connections-grid" class="connections-grid"></div>
+    </section>
+
+    <footer class="sanctuary-footer">
+      <p class="mono">© <span id="footer-year">2026</span> ZAMINHH DIGITAL SANCTUARY. CRAFTED WITH PRECISION.</p>
+    </footer>
+  </main>
+
+  <!-- ADVANCED MUSIC PLAYER (Mini & Expanded State — Mục XX) -->
+  <aside id="music-dock" class="music-dock hidden" aria-label="Music Player">
+    <!-- Expanded Playlist & Controls Panel -->
+    <div id="music-expanded-panel" class="music-expanded-panel" hidden>
+      <div class="expanded-header">
+        <span class="mono">AUDIO ARCHIVE // ZAMINHH</span>
+        <button id="collapse-player-btn" class="icon-btn" type="button" aria-label="Collapse music player">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="expanded-now-playing">
+        <!-- Generative Typography Artwork Placeholder (Mục XX.2) -->
+        <div id="track-artwork" class="track-artwork" aria-hidden="true">
+          <span id="artwork-symbol" class="artwork-symbol">✦</span>
+          <span id="artwork-code" class="artwork-code mono">TRK // 01</span>
+        </div>
+
+        <div class="track-meta-detail">
+          <span id="expanded-track-num" class="mono track-badge">TRACK 01 / 05</span>
+          <h3 id="expanded-track-title" class="expanded-title">Nocturnal Frequency</h3>
+          <p id="expanded-track-artist" class="expanded-artist">ZAMINHH Archive 01</p>
+          <p id="audio-error-banner" class="audio-error-banner hidden" role="alert">
+            Không thể tải tệp âm thanh. <button id="retry-audio-btn" type="button" class="link-retry">Thử lại</button>
+          </p>
+        </div>
+      </div>
+
+      <!-- Real-time Web Audio Visualizer Canvas (Mục XX.1) -->
+      <div class="visualizer-wrapper">
+        <canvas id="audio-visualizer" width="320" height="44" aria-label="Audio frequency visualizer"></canvas>
+      </div>
+
+      <!-- Seek Progress Bar -->
+      <div class="seek-row">
+        <span id="time-current" class="mono time-label">0:00</span>
+        <input id="seek-slider" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek track position" />
+        <span id="time-duration" class="mono time-label">0:00</span>
+      </div>
+
+      <!-- Transport & Volume Controls -->
+      <div class="controls-row">
+        <div class="transport-btns">
+          <button id="prev-track-btn" class="icon-btn" type="button" aria-label="Previous track">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/>
+            </svg>
+          </button>
+          <button id="play-pause-main-btn" class="play-circle-btn" type="button" aria-label="Play or Pause">
+            <svg id="icon-play-main" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="6 4 20 12 6 20 6 4"/>
+            </svg>
+            <svg id="icon-pause-main" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>
+            </svg>
+          </button>
+          <button id="next-track-btn" class="icon-btn" type="button" aria-label="Next track">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="volume-control">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          </svg>
+          <input id="volume-slider" type="range" min="0" max="1" step="0.01" value="0.65" aria-label="Volume control" />
+        </div>
+      </div>
+
+      <!-- 5-Track Playlist -->
+      <ul id="playlist-list" class="playlist-list" aria-label="Playlist"></ul>
+    </div>
+
+    <!-- Mini Persistent Player Bar (Mục XX.3) -->
+    <div class="mini-player-bar premium-card">
+      <button id="expand-player-btn" class="mini-info-trigger" type="button" aria-expanded="false" aria-controls="music-expanded-panel">
+        <div id="mini-eq" class="mini-eq" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="mini-text">
+          <span id="mini-track-title" class="mini-title">Nocturnal Frequency</span>
+          <span id="mini-track-sub" class="mini-sub mono">01/05 • Click to expand</span>
+        </div>
+      </button>
+
+      <div class="mini-actions">
+        <button id="mini-play-btn" class="icon-btn" type="button" aria-label="Play or Pause">
+          <svg id="icon-play-mini" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="6 4 20 12 6 20 6 4"/>
+          </svg>
+          <svg id="icon-pause-mini" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>
+          </svg>
+        </button>
+        <button id="mini-next-btn" class="icon-btn" type="button" aria-label="Next track">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Avatar Lightbox Overlay (Mục XIX.2) -->
+  <div id="avatar-lightbox" class="lightbox-overlay hidden" role="dialog" aria-modal="true" aria-label="Avatar Full View">
+    <div class="lightbox-backdrop"></div>
+    <div class="lightbox-dialog">
+      <button id="close-lightbox-btn" class="lightbox-close" type="button" aria-label="Close avatar preview">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+      <img id="lightbox-img" src="" alt="Gia Minh High Resolution Avatar" class="lightbox-img" />
+      <p class="lightbox-caption mono">@zaminhh // ORIGINAL ASSET</p>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container (Mục XXIII.1) -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
